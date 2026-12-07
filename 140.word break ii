@@ -1,0 +1,28 @@
+
+import java.util.*;
+
+class Solution {
+    List<String> result = new ArrayList<>();
+    Set<String> set = new HashSet<>();
+
+    public List<String> wordBreak(String s, List<String> wordDict) {
+        set.addAll(wordDict);
+        backtrack(s, 0, "");
+        return result;
+    }
+
+    public void backtrack(String s, int start, String sentence) {
+        if (start == s.length()) {
+            result.add(sentence.trim());
+            return;
+        }
+
+        for (int i = start + 1; i <= s.length(); i++) {
+            String word = s.substring(start, i);
+
+            if (set.contains(word)) {
+                backtrack(s, i, sentence + word + " ");
+            }
+        }
+    }
+}
